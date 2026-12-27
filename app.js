@@ -2,6 +2,8 @@
    limeco.in — Interactive Choreography & Effervescence Engine
    ========================================================================== */
 
+import { addToCart, initCartTriggers } from "./cart.js?v=2";
+
 const EDITIONS = {
   kagzi: {
     code: "EDITION 01 // PURE CITRUS",
@@ -259,64 +261,13 @@ if (
 }
 
 /* --------------------------------------------------------------------------
-   5. Native Modal Dialog (with closedby fallback & returnValue handling)
+   5. Shared Cart Triggers on Home Page
    -------------------------------------------------------------------------- */
-const dialog = document.getElementById("tasting-dialog");
-const openTastingBtn = document.getElementById("open-tasting-btn");
 const heroReserveBtn = document.getElementById("hero-reserve-btn");
 const footerReserveBtn = document.getElementById("footer-reserve-btn");
-const dialogCloseBtn = document.getElementById("dialog-close-btn");
-const packSelect = document.getElementById("pack-select");
-const reserveForm = document.getElementById("reserve-form");
-const toast = document.getElementById("toast");
 
-function openReservationModal(preselectPack) {
-  if (preselectPack) {
-    packSelect.value = preselectPack;
-  }
-  dialog.showModal();
-}
+heroReserveBtn.addEventListener("click", () => addToCart("discovery", 12, 1, true));
+footerReserveBtn.addEventListener("click", () => addToCart("discovery", 12, 1, true));
+stageOrderBtn.addEventListener("click", () => addToCart(currentEditionKey, 12, 1, true));
 
-openTastingBtn.addEventListener("click", () => openReservationModal());
-heroReserveBtn.addEventListener("click", () => openReservationModal());
-footerReserveBtn.addEventListener("click", () => openReservationModal("Discovery Mix (All 4 Editions) — ₹1,080"));
-stageOrderBtn.addEventListener("click", () => openReservationModal(EDITIONS[currentEditionKey].packValue));
-
-dialogCloseBtn.addEventListener("click", () => {
-  dialog.close("cancel");
-});
-
-// Fallback light-dismiss for browsers without closedby="any"
-if (!("closedBy" in HTMLDialogElement.prototype)) {
-  let pressedOutside = false;
-  const isOutside = (e) => {
-    const r = dialog.getBoundingClientRect();
-    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  };
-  dialog.addEventListener("pointerdown", (e) => {
-    pressedOutside = isOutside(e);
-  });
-  dialog.addEventListener("pointerup", (e) => {
-    if (pressedOutside && isOutside(e)) dialog.close("cancel");
-  });
-}
-
-let toastTimer = null;
-function showToast(message) {
-  toast.textContent = message;
-  toast.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.hidden = true;
-  }, 4500);
-}
-
-dialog.addEventListener("close", () => {
-  if (dialog.returnValue === "confirm") {
-    const name = document.getElementById("customer-name").value.trim() || "Friend";
-    const city = document.getElementById("customer-city").value;
-    showToast(`Reserved ${packSelect.value} for ${name} (${city}). Chilled dispatch details sent.`);
-    reserveForm.reset();
-  }
-  dialog.returnValue = "";
-});
+initCartTriggers();

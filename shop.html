@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — limeco.in Artisanal Sparkling Water</title>
+  <meta name="description" content="Order chilled 6-packs, 12-packs, and 24-packs of limeco.in artisanal sparkling water. Free chilled delivery over ₹1,500.">
+  <meta name="theme-color" content="#050a07">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <header class="site-header is-scrolled" id="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-mark" aria-label="limeco.in home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>limeco<span class="brand-tld">.in</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#editions">Editions</a></li>
+        <li><a href="index.html#craft">The Craft</a></li>
+        <li><a href="index.html#rituals">Rituals</a></li>
+        <li><a href="shop.html" aria-current="page" class="is-current">Shop</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost" data-open-cart aria-haspopup="dialog">
+          Crate (<span class="cart-count">0</span>)
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shop-main">
+    <section class="shop-hero">
+      <div class="container">
+        <span class="mono-tag">DIRECT DISPATCH // CHILLED CANS</span>
+        <h1 class="shop-title">Stock the <em>fridge.</em></h1>
+        <p class="section-lead">
+          Cold-pressed Indian citrus, zero sugar, 6.2 volumes of volcanic-stone carbonation. Free chilled metro delivery on orders over ₹1,500. Use code <code>LIME10</code> for 10% off.
+        </p>
+
+        <div class="shop-controls" role="region" aria-label="Catalog filters">
+          <div class="filter-pills" role="group" aria-label="Filter by flavor profile">
+            <button type="button" class="filter-pill is-active" data-filter="all">All Expressions</button>
+            <button type="button" class="filter-pill" data-filter="citrus">Pure Citrus</button>
+            <button type="button" class="filter-pill" data-filter="botanical">Botanical</button>
+            <button type="button" class="filter-pill" data-filter="mineral">Mineral</button>
+            <button type="button" class="filter-pill" data-filter="heritage">Heritage</button>
+          </div>
+
+          <div class="sort-control">
+            <label for="shop-sort" class="mono-tag">SORT</label>
+            <select id="shop-sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-catalog section-pad-sm" aria-label="Product catalog">
+      <div class="container">
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>limeco<span class="brand-tld">.in</span></span>
+        </a>
+        <p>Artisanal Indian Sparkling Water. Cold-pressed, zero sugar, high perlage.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h3 class="mono-tag">EXPLORE</h3>
+          <ul>
+            <li><a href="shop.html">Shop All</a></li>
+            <li><a href="index.html#editions">Editions</a></li>
+            <li><a href="index.html#craft">The Craft</a></li>
+            <li><a href="index.html#rituals">Rituals</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mono-tag">CONTACT</h3>
+          <ul>
+            <li><a href="mailto:hello@limeco.in">hello@limeco.in</a></li>
+            <li><a href="mailto:trade@limeco.in">trade@limeco.in</a></li>
+            <li><span class="muted">@limeco.in</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span class="mono-tag">© 2026 LIMECO BEVERAGES INDIA PVT. LTD.</span>
+      <span class="mono-tag">PURE LIME. PURE SPARK.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="shop.js?v=2"></script>
+</body>
+</html>
