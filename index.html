@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>limeco.in — Pure Lime. Pure Spark. Artisanal Indian Sparkling Water</title>
+  <meta name="description" content="limeco.in crafts zero-sugar artisanal sparkling water from Himalayan mineral springs and cold-pressed Indian Kagzi & Kaffir limes.">
+  <meta name="theme-color" content="#050a07">
+
+  <!-- Fonts: Instrument Serif (Editorial Display) + Plus Jakarta Sans (Clean Modern Sans) + JetBrains Mono (Technical Notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="#hero" class="brand-mark" aria-label="limeco.in home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>limeco<span class="brand-tld">.in</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#editions">Editions</a></li>
+        <li><a href="#craft">The Craft</a></li>
+        <li><a href="#rituals">Rituals</a></li>
+        <li><a href="#stockists">Stockists</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost" id="open-tasting-btn" aria-haspopup="dialog">
+          Tasting Pack
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ACT I: CINEMATIC HERO -->
+    <section class="hero" id="hero" aria-label="Hero showcase">
+      <div class="hero-media">
+        <img
+          src="assets/hero-limeco.jpg"
+          alt="Chilled matte-emerald limeco.in sparkling water can with ice-cold condensation and fresh Kagzi lime wedges"
+          class="hero-img"
+          fetchpriority="high"
+          width="1600"
+          height="900"
+        >
+        <div class="hero-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Effervescence Canvas (pauses off-screen via contentvisibilityautostatechange) -->
+      <div class="fizz-stage" id="fizz-stage" aria-hidden="true">
+        <canvas id="fizz-canvas"></canvas>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="mono-tag">BATCH 04 · HIMALAYAN SPRING · ZERO SUGAR</span>
+        </div>
+
+        <h1 class="hero-title">
+          Effervescence,<br>
+          <em>Distilled.</em>
+        </h1>
+
+        <p class="hero-subtitle">
+          Cold-pressed Kagzi &amp; Kaffir limes meet high-pressure volcanic-stone carbonation. Crisp, dry, and unapologetically electric.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#editions" class="btn-primary">
+            Explore Editions
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <button type="button" class="btn-secondary" id="hero-reserve-btn">
+            Reserve a Case
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-footer-bar">
+        <div class="hero-scroll-cue" aria-hidden="true">
+          <span class="cue-line"></span>
+          <span class="mono-tag">SCROLL TO POUR</span>
+        </div>
+
+        <button
+          type="button"
+          class="fizz-toggle"
+          id="fizz-toggle"
+          aria-label="Pause background effervescence animation"
+        >
+          <span class="fizz-toggle-dot" aria-hidden="true"></span>
+          <span id="fizz-toggle-label">Pause Fizz</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MARQUEE RIBBON -->
+    <section class="marquee-band" aria-label="Brand attributes">
+      <div class="marquee-track" id="marquee-track">
+        <div class="marquee-group">
+          <span>0g SUGAR</span>
+          <span class="sep">✦</span>
+          <span>COLD-PRESSED KAGZI LIME</span>
+          <span class="sep">✦</span>
+          <span>HIMALAYAN AQUIFER</span>
+          <span class="sep">✦</span>
+          <span>6.2 VOLUMES CO₂ PERLAGE</span>
+          <span class="sep">✦</span>
+          <span>BOTTLED &amp; CANNED IN INDIA</span>
+          <span class="sep">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>0g SUGAR</span>
+          <span class="sep">✦</span>
+          <span>COLD-PRESSED KAGZI LIME</span>
+          <span class="sep">✦</span>
+          <span>HIMALAYAN AQUIFER</span>
+          <span class="sep">✦</span>
+          <span>6.2 VOLUMES CO₂ PERLAGE</span>
+          <span class="sep">✦</span>
+          <span>BOTTLED &amp; CANNED IN INDIA</span>
+          <span class="sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: INTERACTIVE EDITIONS SHOWCASE -->
+    <section class="editions section-pad" id="editions" aria-labelledby="editions-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="mono-tag">01 / THE LINEUP</span>
+          <h2 id="editions-heading" class="section-title">
+            Four expressions of <em>citrus tension.</em>
+          </h2>
+          <p class="section-lead">
+            Select an edition to inspect its botanical origin, mineral profile, and carbonation architecture.
+          </p>
+        </div>
+
+        <div class="editions-grid">
+          <!-- Left: Interactive Selector List -->
+          <div class="edition-tabs" role="tablist" aria-label="Sparkling water editions">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="edition-panel"
+              id="tab-kagzi"
+              class="edition-tab is-active"
+              data-edition="kagzi"
+            >
+              <span class="tab-index mono-tag">01</span>
+              <span class="tab-meta">
+                <span class="tab-name">Kagzi Lime Original</span>
+                <span class="tab-origin">Nagpur &amp; Nilgiri Groves · Crisp &amp; Zesty</span>
+              </span>
+              <span class="tab-swatch" style="--swatch: #b8f232;" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="edition-panel"
+              id="tab-kaffir"
+              class="edition-tab"
+              data-edition="kaffir"
+            >
+              <span class="tab-index mono-tag">02</span>
+              <span class="tab-meta">
+                <span class="tab-name">Kaffir &amp; Wild Mint</span>
+                <span class="tab-origin">Coorg Mist Estates · Aromatic &amp; Cooling</span>
+              </span>
+              <span class="tab-swatch" style="--swatch: #39e58c;" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="edition-panel"
+              id="tab-seasalt"
+              class="edition-tab"
+              data-edition="seasalt"
+            >
+              <span class="tab-index mono-tag">03</span>
+              <span class="tab-meta">
+                <span class="tab-name">Smoked Sea Salt &amp; Lime</span>
+                <span class="tab-origin">Kutch Salt Pans · Mineral &amp; Saline</span>
+              </span>
+              <span class="tab-swatch" style="--swatch: #a4e8e0;" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="edition-panel"
+              id="tab-gondhoraj"
+              class="edition-tab"
+              data-edition="gondhoraj"
+            >
+              <span class="tab-index mono-tag">04</span>
+              <span class="tab-meta">
+                <span class="tab-name">Gondhoraj &amp; Yuzu</span>
+                <span class="tab-origin">Bengal Heritage Citrus · Floral &amp; Electric</span>
+              </span>
+              <span class="tab-swatch" style="--swatch: #e7ff6e;" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Right: Live Edition Stage -->
+          <article class="edition-stage" id="edition-panel" role="tabpanel" aria-labelledby="tab-kagzi">
+            <div class="stage-visual">
+              <div class="stage-glow" id="stage-glow" aria-hidden="true"></div>
+              <img
+                src="assets/botanical-fizz.jpg"
+                alt="Macro view of fresh green lime slices and rising micro-bubbles in sparkling water"
+                class="stage-img"
+                loading="lazy"
+                width="1200"
+                height="900"
+              >
+              <div class="stage-badge mono-tag" id="stage-badge">6.2 VOL CO₂ · 0 KCAL</div>
+            </div>
+
+            <div class="stage-details">
+              <div class="stage-top">
+                <span class="mono-tag" id="edition-code">EDITION 01 // PURE CITRUS</span>
+                <h3 class="edition-name" id="edition-name">Kagzi Lime Original</h3>
+                <p class="edition-desc" id="edition-desc">
+                  Pressed from thin-skinned Indian Kagzi limes harvested at dawn. Sharp, bright, and bone-dry with a lingering zest oil finish that cuts through heat.
+                </p>
+              </div>
+
+              <dl class="edition-specs">
+                <div class="spec-item">
+                  <dt class="mono-tag">CARBONATION</dt>
+                  <dd id="spec-fizz">Champagne Perlage (6.2g/L)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt class="mono-tag">TASTING NOTES</dt>
+                  <dd id="spec-notes">Green Zest, Wet Slate, Crisp Acid</dd>
+                </div>
+                <div class="spec-item">
+                  <dt class="mono-tag">SERVE TEMP</dt>
+                  <dd id="spec-temp">4°C — Chilled Over Clear Ice</dd>
+                </div>
+              </dl>
+
+              <div class="stage-actions">
+                <button type="button" class="btn-primary" id="stage-order-btn">
+                  Add 12-Pack — ₹1,080
+                </button>
+                <span class="mono-tag stock-note">FREE CHILLED DELIVERY IN METRO CITIES</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: THE CRAFT (3-ACT EDITORIAL) -->
+    <section class="craft section-pad" id="craft" aria-labelledby="craft-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="mono-tag">02 / THE CRAFT</span>
+          <h2 id="craft-heading" class="section-title">
+            Engineered for <em>maximum bite.</em>
+          </h2>
+        </div>
+
+        <div class="craft-pillars">
+          <article class="craft-card reveal-item">
+            <span class="craft-num mono-tag">01</span>
+            <h3>Himalayan Aquifer</h3>
+            <p>
+              Drawn from deep mineral-balanced springs, naturally filtered through quartz and limestone for a silky, zero-sodium canvas.
+            </p>
+            <div class="craft-metric mono-tag">TDS 118 MG/L · pH 7.4</div>
+          </article>
+
+          <article class="craft-card reveal-item">
+            <span class="craft-num mono-tag">02</span>
+            <h3>Six-Hour Cold Press</h3>
+            <p>
+              Whole Kagzi and Gondhoraj limes are cold-pressed within six hours of harvest—capturing volatile peel oils without heat pasteurization.
+            </p>
+            <div class="craft-metric mono-tag">100% REAL CITRUS OIL</div>
+          </article>
+
+          <article class="craft-card reveal-item">
+            <span class="craft-num mono-tag">03</span>
+            <h3>Micro-Stone Infusion</h3>
+            <p>
+              Infused at near-freezing 1.5°C through porous volcanic stone diffusers, creating ultra-fine bubbles that stay lively until the final sip.
+            </p>
+            <div class="craft-metric mono-tag">1.5°C HIGH-PRESSURE</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: RITUALS / MIXOLOGY -->
+    <section class="rituals section-pad" id="rituals" aria-labelledby="rituals-heading">
+      <div class="container rituals-layout">
+        <div class="rituals-visual reveal-item">
+          <img
+            src="assets/ritual-pour.jpg"
+            alt="Sparkling lime water poured over a hand-carved clear ice cube with a fresh lime twist and mint"
+            class="ritual-img"
+            loading="lazy"
+            width="1200"
+            height="900"
+          >
+          <div class="ritual-caption mono-tag">SERVE 01 · THE AFTER-HOURS HIGHBALL</div>
+        </div>
+
+        <div class="rituals-content">
+          <div class="section-header reveal-item">
+            <span class="mono-tag">03 / THE RITUAL</span>
+            <h2 id="rituals-heading" class="section-title">
+              Built for the glass,<br><em>not the shelf.</em>
+            </h2>
+            <p class="section-lead">
+              Whether poured solo at 3 PM or paired with botanical spirits after dusk, limeco.in holds its carbonation structure under ice.
+            </p>
+          </div>
+
+          <div class="ritual-list">
+            <div class="ritual-item reveal-item">
+              <div class="ritual-head">
+                <h4>01. The Zero-Proof Negroni Spritz</h4>
+                <span class="mono-tag">KAGZI ORIGINAL</span>
+              </div>
+              <p>200ml limeco.in Kagzi Original, 30ml bitter botanical aperitif, expressed grapefruit coin over a single spear of clear ice.</p>
+            </div>
+
+            <div class="ritual-item reveal-item">
+              <div class="ritual-head">
+                <h4>02. Coastal Salted Paloma</h4>
+                <span class="mono-tag">SMOKED SEA SALT</span>
+              </div>
+              <p>Chilled limeco.in Smoked Sea Salt &amp; Lime, fresh pink pomelo juice, 45ml reposado agave, flaky Kutch salt rim.</p>
+            </div>
+
+            <div class="ritual-item reveal-item">
+              <div class="ritual-head">
+                <h4>03. Monsoon Mist Tonic</h4>
+                <span class="mono-tag">KAFFIR &amp; MINT</span>
+              </div>
+              <p>limeco.in Kaffir &amp; Wild Mint, crushed cardamom pod, cucumber ribbon, served neat in a chilled coupe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: STOCKISTS & FINAL CTA -->
+    <section class="stockists section-pad" id="stockists" aria-labelledby="stockists-heading">
+      <div class="container">
+        <div class="stockist-banner reveal-item">
+          <div class="stockist-copy">
+            <span class="mono-tag">04 / AVAILABILITY</span>
+            <h2 id="stockists-heading" class="section-title">
+              Pouring across <em>India’s finest tables.</em>
+            </h2>
+            <p class="section-lead">
+              Find limeco.in at select listening bars, specialty coffee roasters, and boutique grocers in Mumbai, Bengaluru, New Delhi, and Goa—or order chilled cases direct.
+            </p>
+            <div class="city-pills" aria-label="Available cities">
+              <span class="city-pill">Mumbai · Bandra &amp; Colaba</span>
+              <span class="city-pill">Bengaluru · Indiranagar</span>
+              <span class="city-pill">New Delhi · Khan Market</span>
+              <span class="city-pill">Goa · Assagao &amp; Panjim</span>
+            </div>
+          </div>
+
+          <div class="stockist-cta">
+            <button type="button" class="btn-primary btn-large" id="footer-reserve-btn">
+              Order Tasting Pack — ₹1,080
+            </button>
+            <p class="mono-tag">INCLUDES ALL 4 EDITIONS (12 × 330ML)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>limeco<span class="brand-tld">.in</span></span>
+        </a>
+        <p>Artisanal Indian Sparkling Water. Cold-pressed, zero sugar, high perlage.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h3 class="mono-tag">EXPLORE</h3>
+          <ul>
+            <li><a href="#editions">Editions</a></li>
+            <li><a href="#craft">The Craft</a></li>
+            <li><a href="#rituals">Rituals</a></li>
+            <li><a href="#stockists">Stockists</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mono-tag">CONTACT</h3>
+          <ul>
+            <li><a href="mailto:hello@limeco.in">hello@limeco.in</a></li>
+            <li><a href="mailto:trade@limeco.in">trade@limeco.in</a></li>
+            <li><span class="muted">@limeco.in</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span class="mono-tag">© 2026 LIMECO BEVERAGES INDIA PVT. LTD.</span>
+      <span class="mono-tag">PURE LIME. PURE SPARK.</span>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG FOR TASTING PACK / RESERVATION -->
+  <dialog id="tasting-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span class="mono-tag">DIRECT DISPATCH // LIMECO.IN</span>
+          <h1 id="dialog-title">Reserve Your Tasting Case</h1>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="Close dialog">
+          ✕
+        </button>
+      </div>
+
+      <form method="dialog" class="dialog-form" id="reserve-form">
+        <div class="form-group">
+          <label for="pack-select" class="mono-tag">SELECT CASE (12 × 330ML)</label>
+          <select id="pack-select" name="pack">
+            <option value="Discovery Mix (All 4 Editions) — ₹1,080">Discovery Mix (All 4 Editions) — ₹1,080</option>
+            <option value="Kagzi Lime Original (12-Pack) — ₹1,080">Kagzi Lime Original (12-Pack) — ₹1,080</option>
+            <option value="Kaffir &amp; Wild Mint (12-Pack) — ₹1,080">Kaffir &amp; Wild Mint (12-Pack) — ₹1,080</option>
+            <option value="Smoked Sea Salt &amp; Lime (12-Pack) — ₹1,080">Smoked Sea Salt &amp; Lime (12-Pack) — ₹1,080</option>
+            <option value="Gondhoraj &amp; Yuzu (12-Pack) — ₹1,180">Gondhoraj &amp; Yuzu (12-Pack) — ₹1,180</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customer-name" class="mono-tag">YOUR NAME</label>
+            <input type="text" id="customer-name" name="name" autocomplete="name" placeholder="Aarav Mehta" required autofocus>
+          </div>
+          <div class="form-group">
+            <label for="customer-city" class="mono-tag">CITY</label>
+            <select id="customer-city" name="city">
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="New Delhi">New Delhi</option>
+              <option value="Goa">Goa</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-email" class="mono-tag">EMAIL FOR CHILLED DISPATCH</label>
+          <input type="email" id="customer-email" name="email" autocomplete="email" placeholder="you@domain.in" required>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" formnovalidate class="btn-ghost">Cancel</button>
+          <button type="submit" value="confirm" class="btn-primary">Confirm Reservation →</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
